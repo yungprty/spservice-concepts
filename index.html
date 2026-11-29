@@ -29,6 +29,26 @@
   .note{margin-top:56px;padding:24px 28px;background:#1A2334;border:1px solid #2A3852;border-radius:16px;font-size:14px;color:#8FA1BD;line-height:1.7}
   .note b{color:#EDF2F9}
   .note code{background:#0F1623;padding:2px 8px;border-radius:6px;font-size:13px;color:#7FB5F0}
+
+  /* Mobile and tablet adaptation */
+  @media (max-width:768px){
+    .wrap{padding:48px 24px}
+    .grid{grid-template-columns:1fr}
+    h1{font-size:34px;line-height:1.2}
+    .sub{font-size:16px;margin-bottom:36px}
+    .card{padding:28px}
+    .note{margin-top:36px;padding:22px}
+  }
+  @media (max-width:420px){
+    .wrap{padding:36px 20px}
+    h1{font-size:30px}
+    .card{padding:24px}
+    .card h2{font-size:26px}
+    .links{flex-direction:column}
+    .btn{justify-content:center;min-height:44px;cursor:pointer}
+  }
+  .card:focus-visible,.btn-sec:focus-visible{outline:3px solid #7FB5F0;outline-offset:4px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
