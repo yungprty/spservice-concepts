@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СпецСервис — концепция «Север» · Главная</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A; --navy-deep:#071528; --navy-soft:#122C4F;
+    --ice:#8FC1F0; --steel:#5E7CA3; --ink:#152A45; --muted:#61748C;
+    --bg:#FFFFFF; --bg-soft:#F2F6FB; --line:#E1E9F3;
+    --r:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Manrope',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 64px}
+  @media(max-width:768px){.wrap{padding:0 24px}}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:'Unbounded',sans-serif;font-weight:600;line-height:1.25}
+  .label{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ice)}
+  .label-dark{color:var(--steel)}
+
+  /* ---------- header (dark) ---------- */
+  header{background:var(--navy-deep);color:#fff}
+  .topbar{border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--steel)}
+  .topbar .wrap{display:flex;align-items:center;gap:28px;height:42px}
+  .topbar-item{display:flex;align-items:center;gap:7px}
+  .topbar svg{width:14px;height:14px;stroke:var(--ice)}
+  .topbar .grow{flex:1}
+  .topbar a{color:var(--ice)}
+  .header-in{display:flex;align-items:center;gap:40px;height:92px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo-mark{width:46px;height:46px;background:var(--ice);border-radius:4px;display:flex;align-items:center;justify-content:center}
+  .logo-mark svg{width:26px;height:26px;stroke:var(--navy-deep)}
+  .logo-name{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:600;letter-spacing:.02em}
+  .logo-sub{font-size:10px;color:var(--steel);letter-spacing:.24em;text-transform:uppercase}
+  nav{display:flex;gap:30px;font-size:14px;font-weight:600;flex:1}
+  nav a{color:#C9D6E6;padding:6px 0;border-bottom:1px solid transparent;transition:.2s}
+  nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--ice)}
+  .phone-block{text-align:right}
+  .phone-block .phone{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:600}
+  .phone-block .cb{font-size:12px;color:var(--ice);letter-spacing:.08em;text-transform:uppercase}
+
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:17px 34px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;transition:.2s;cursor:pointer;font-family:'Manrope',sans-serif}
+  .btn-ice{background:var(--ice);color:var(--navy-deep)}
+  .btn-ice:hover{background:#fff}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{border-color:#fff}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-soft)}
+  .btn svg{width:16px;height:16px}
+
+  /* ---------- hero (dark) ---------- */
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,var(--navy) 42%,rgba(11,31,58,.55) 70%,rgba(11,31,58,.15));pointer-events:none}
+  .hero-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:2;padding:88px 0 0}
+  .hero h1{font-size:44px;font-weight:600;margin:22px 0 24px;letter-spacing:0}
+  .hero h1 span{color:var(--ice)}
+  .hero p.lead{font-size:17px;color:#AFC3DA;max-width:460px;margin-bottom:40px}
+  .hero-actions{display:flex;gap:16px;margin-bottom:64px}
+  .hero-visual{align-self:end;position:relative}
+  .hero-visual img{width:100%;aspect-ratio:1.27;object-fit:cover;object-position:100% 50%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+  .hero-stats{border-top:1px solid rgba(255,255,255,.12);position:relative;z-index:2;margin-top:0}
+  .hero-stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-top:34px;padding-bottom:34px;gap:32px}
+  .hstat b{display:block;font-family:'Unbounded',sans-serif;font-size:34px;font-weight:600;color:var(--ice)}
+  .hstat span{font-size:14px;color:var(--steel)}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0}
+  .sec-head{margin-bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+  .sec-head h2{font-size:32px;margin-top:16px;max-width:560px}
+  .sec-head p{color:var(--muted);max-width:420px;font-size:15px}
+  .link-more{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+  .link-more::after{content:'';width:36px;height:1px;background:var(--navy)}
+
+  /* ---------- advantages ---------- */
+  .advent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
+  .advent{padding:40px 32px;border-right:1px solid var(--line);position:relative;transition:.25s}
+  .advent:last-child{border-right:none}
+  .advent:hover{background:var(--navy)}
+  .advent:hover h3,.advent:hover .advent-num{color:#fff}
+  .advent:hover p{color:var(--steel)}
+  .advent-num{font-family:'Unbounded',sans-serif;font-size:13px;color:var(--steel);display:block;margin-bottom:36px}
+  .advent h3{font-size:16px;margin-bottom:12px;color:var(--navy)}
+  .advent p{font-size:14px;color:var(--muted)}
+
+  /* ---------- categories ---------- */
+  .soft{background:var(--bg-soft)}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .cat{background:#fff;padding:36px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;transition:.25s}
+  .cat:hover{background:var(--navy)}
+  .cat:hover h3{color:#fff}
+  .cat:hover p{color:var(--steel)}
+  .cat:hover .cat-link{color:var(--ice)}
+  .cat-img{position:absolute;top:24px;right:24px;width:45%;max-height:130px}
+  .cat-img img{width:100%;height:130px;object-fit:contain}
+  .cat h3{font-size:19px;color:var(--navy);margin-bottom:10px;max-width:60%}
+  .cat p{font-size:14px;color:var(--muted);max-width:70%}
+  .cat-link{margin-top:20px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+  .cat-first{grid-column:span 2;min-height:340px}
+  .cat-first .cat-img{width:52%;max-height:220px;top:40px}
+  .cat-first .cat-img img{height:220px}
+
+  /* ---------- products ---------- */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .prod{background:#fff;border:1px solid var(--line);position:relative;display:flex;flex-direction:column;transition:.25s}
+  .prod:hover{border-color:var(--navy);box-shadow:0 24px 48px -24px rgba(11,31,58,.25)}
+  .prod-badges{position:absolute;top:16px;left:16px;z-index:2}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px}
+  .badge-hit{background:var(--navy);color:#fff}
+  .badge-new{background:var(--ice);color:var(--navy-deep)}
+  .badge-sale{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .prod-img{height:190px;display:flex;align-items:center;justify-content:center;padding:24px;border-bottom:1px solid var(--line)}
+  .prod-img img{max-height:100%;object-fit:contain}
+  .prod-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .prod-cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:600}
+  .prod-name{font-size:15px;font-weight:700;line-height:1.4;flex:1;color:var(--navy)}
+  .prod-specs{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+  .prod-specs b{color:var(--ink)}
+  .prod-foot{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+  .price{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:600;color:var(--navy)}
+  .price small{display:block;font-family:'Manrope';font-size:11px;color:var(--muted);font-weight:500;margin-top:4px}
+  .prod-link{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+
+  /* ---------- service (dark band) ---------- */
+  .service{background:var(--navy-deep);color:#fff}
+  .service-grid{display:grid;grid-template-columns:1fr 440px;gap:72px}
+  .service-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1)}
+  .srv{background:var(--navy-deep);padding:32px;transition:.25s}
+  .srv:hover{background:var(--navy-soft)}
+  .srv-num{font-family:'Unbounded',sans-serif;font-size:12px;color:var(--ice);display:block;margin-bottom:24px}
+  .srv h3{font-size:15px;margin-bottom:10px}
+  .srv p{font-size:13px;color:var(--steel)}
+  .form-card{background:#fff;color:var(--ink);padding:44px 40px}
+  .form-card h3{font-size:20px;color:var(--navy);margin-bottom:10px}
+  .form-card>p{font-size:14px;color:var(--muted);margin-bottom:26px}
+  .field{margin-bottom:14px}
+  .field input,.field select,.field textarea{width:100%;padding:15px 16px;border:1px solid var(--line);font-family:inherit;font-size:15px;background:var(--bg-soft);color:var(--ink);border-radius:0}
+  .field input:focus{outline:1px solid var(--navy)}
+  .form-note{font-size:12px;color:var(--muted);margin-top:16px}
+  .form-note a{color:var(--navy);text-decoration:underline}
+
+  /* ---------- conditions ---------- */
+  .cond-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .cond{border:1px solid var(--line);padding:40px;display:flex;gap:28px;align-items:flex-start;transition:.25s}
+  .cond:hover{border-color:var(--navy)}
+  .cond-ic{width:56px;height:56px;flex:none;background:var(--bg-soft);display:flex;align-items:center;justify-content:center}
+  .cond-ic svg{width:26px;height:26px;stroke:var(--navy)}
+  .cond h3{font-size:17px;color:var(--navy);margin-bottom:8px;font-family:'Manrope';font-weight:800}
+  .cond p{font-size:14px;color:var(--muted)}
+
+  /* ---------- about ---------- */
+  .about{background:var(--navy);color:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .about h2{font-size:30px;margin:16px 0 24px}
+  .about p{color:#AFC3DA;margin-bottom:16px;font-size:15px}
+  .about-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+  .anum{background:var(--navy);padding:36px}
+  .anum b{display:block;font-family:'Unbounded',sans-serif;font-size:38px;font-weight:600;color:var(--ice);line-height:1.1}
+  .anum span{font-size:13px;color:var(--steel);display:block;margin-top:12px}
+
+  /* ---------- clients ---------- */
+  .clients{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .client{background:#fff;height:120px;display:flex;align-items:center;justify-content:center;padding:24px;filter:grayscale(1);opacity:.7;transition:.25s}
+  .client:hover{filter:none;opacity:1}
+  .client img{max-height:52px;max-width:120px;object-fit:contain}
+
+  /* ---------- cta ---------- */
+  .cta-band{background:var(--navy-deep);color:#fff;padding:80px 0}
+  .cta-in{display:flex;align-items:center;justify-content:space-between;gap:48px}
+  .cta-in h2{font-size:30px;margin-bottom:14px}
+  .cta-in p{color:var(--steel);max-width:480px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy-deep);color:#fff;padding:72px 0 36px;border-top:1px solid rgba(255,255,255,.08)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;margin-bottom:56px}
+  .foot-col h4{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);margin-bottom:22px;font-weight:700}
+  .foot-col a{display:block;font-size:14px;margin-bottom:12px;color:#C9D6E6}
+  .foot-col a:hover{color:#fff}
+  .foot-col p{font-size:14px;color:var(--steel)}
+  .foot-contacts .phone{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:600;margin-bottom:14px;display:block;color:#fff}
+  .foot-contacts span{display:block;font-size:14px;color:var(--steel);margin-bottom:8px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;justify-content:space-between;font-size:13px;color:var(--steel)}
+
+  @media (max-width:1024px){
+    .hero-in,.about-grid,.service-grid{grid-template-columns:1fr}
+    .advent-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
+    .cat-grid,.cond-grid{grid-template-columns:1fr 1fr}
+    .cat-first{grid-column:span 2}
+    .clients{grid-template-columns:repeat(3,1fr)}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <span class="topbar-item"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Челябинск, ул. Енисейская, д. 31</span>
+      <a class="topbar-item" href="mailto:spservice-174@mail.ru"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>spservice-174@mail.ru</a>
+      <span class="grow"></span>
+      <span class="topbar-item">Пн–Пт · 9:00–18:00</span>
+      <a class="topbar-item" href="#">Задать вопрос</a>
+    </div>
+  </div>
+  <div class="wrap header-in">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17h11V7H8l-2 5H3v5z"/><path d="M14 9h4l3 4v4h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+      <span><span class="logo-name">СПЕЦСЕРВИС</span><br><span class="logo-sub">складская техника</span></span>
+    </a>
+    <nav>
+      <a href="#" class="active">Каталог</a>
+      <a href="#">Аренда</a>
+      <a href="#">Сервис</a>
+      <a href="#">Запчасти</a>
+      <a href="#">Условия</a>
+      <a href="#">О компании</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <div class="phone-block">
+      <div class="phone">8 950 730-25-70</div>
+      <a class="cb" href="#">Заказать звонок</a>
+    </div>
+  </div>
+</header>
+
+<!-- hero -->
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="label">Официальный дилер Hangcha и Heli</span>
+      <h1>Техника, которая <span>работает</span> на ваш склад</h1>
+      <p class="lead">Продажа, аренда и сервис вилочных погрузчиков в Челябинске. Подбираем решение под задачу — от одной тележки до парка техники.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ice" href="#">Подобрать технику</a>
+        <a class="btn btn-ghost" href="#">Каталог</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://spservice74.ru/upload/iblock/681/61ulfdbzrx2updnhjofja5k6ss9q0qg3.png" alt="Вилочный погрузчик HELI">
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="wrap">
+      <div class="hstat"><b>16 лет</b><span>на рынке складской техники</span></div>
+      <div class="hstat"><b>9 бригад</b><span>выездного сервиса</span></div>
+      <div class="hstat"><b>500+</b><span>единиц техники у клиентов</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- advantages -->
+<section>
+  <div class="wrap">
+    <div class="advent-grid">
+      <div class="advent">
+        <span class="advent-num">01</span>
+        <h3>16 лет на рынке</h3>
+        <p>Решения, проверенные временем и сотнями складов Урала</p>
+      </div>
+      <div class="advent">
+        <span class="advent-num">02</span>
+        <h3>Сервисная служба</h3>
+        <p>Собственные бригады реагируют на запрос в день обращения</p>
+      </div>
+      <div class="advent">
+        <span class="advent-num">03</span>
+        <h3>Лизинг и Trade-in</h3>
+        <p>Обновление парка без больших единовременных затрат</p>
+      </div>
+      <div class="advent">
+        <span class="advent-num">04</span>
+        <h3>Аренда техники</h3>
+        <p>Гибкие условия под сезонные и временные задачи</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- categories -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label label-dark">Каталог</span>
+        <h2>Направления каталога</h2>
+      </div>
+      <a class="link-more" href="#">Весь каталог</a>
+    </div>
+    <div class="cat-grid">
+      <a class="cat cat-first" href="#">
+        <div class="cat-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/851/240_240_2/njjc8x7u5as7rkao4vkqsxofrcvf61nz.png" alt="HANGCHA"></div>
+        <h3>Вилочные погрузчики HANGCHA</h3>
+        <p>Дизельные, электрические, газобензиновые модели, штабелёры и тележки. Топ-2 мирового рынка</p>
+        <span class="cat-link">Смотреть модели →</span>
+      </a>
+      <a class="cat" href="#">
+        <div class="cat-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/70a/240_240_2/7d8m6e92zevjqt0slf1yztrm7x1e7onh.png" alt="HELI"></div>
+        <h3>Погрузчики HELI</h3>
+        <p>Надёжность топ-1 бренда Китая</p>
+        <span class="cat-link">Смотреть модели →</span>
+      </a>
+      <a class="cat" href="#">
+        <div class="cat-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/3f5/240_240_2/v215t0e0gv1oyvszaf2amhh5ej67vzdz.jpg" alt="Складская техника"></div>
+        <h3>Мелкая складская техника</h3>
+        <p>Гидравлические штабелёры и тележки</p>
+        <span class="cat-link">Смотреть →</span>
+      </a>
+      <a class="cat" href="#">
+        <div class="cat-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/1c1/240_240_2/w7xaf90pu2r10mau2i5ku1cizt0q0bbf.png" alt="Аренда"></div>
+        <h3>Аренда техники</h3>
+        <p>Посуточно и на длительный срок</p>
+        <span class="cat-link">Условия →</span>
+      </a>
+      <a class="cat" href="#">
+        <div class="cat-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/8b0/240_240_2/vytgxhz0tsxa74ctys5sspdzda3fu5di.png" alt="Запчасти"></div>
+        <h3>Запасные части</h3>
+        <p>Оригинальные комплектующие, поиск по артикулу</p>
+        <span class="cat-link">Подобрать →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- products -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label label-dark">В наличии</span>
+        <h2>Техника на складе в Челябинске</h2>
+      </div>
+      <a class="link-more" href="#">Все предложения</a>
+    </div>
+    <div class="prod-grid">
+      <div class="prod">
+        <div class="prod-badges"><span class="badge badge-hit">Хит продаж</span></div>
+        <div class="prod-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/53a/200_200_0/51lq01lqud7o0hp69vpwcjrdf2x0egbp.jpg" alt="HANGCHA CPCD30"></div>
+        <div class="prod-body">
+          <span class="prod-cat">HANGCHA · Дизель</span>
+          <div class="prod-name">Дизельный погрузчик HANGCHA CPCD30 XINCHAI</div>
+          <div class="prod-specs"><span>Г/п <b>3,0 т</b></span><span>Высота <b>4,5 м</b></span></div>
+          <div class="prod-foot">
+            <div class="price">по запросу<small>новый, с гарантией</small></div>
+            <a class="prod-link" href="#">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="prod-badges"><span class="badge badge-new">Новинка</span></div>
+        <div class="prod-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/5a6/200_200_0/09qs52hfliaqsvgmob2syd3vxr1sq063.jpg" alt="HANGCHA Li-Ion"></div>
+        <div class="prod-body">
+          <span class="prod-cat">HANGCHA · Электро</span>
+          <div class="prod-name">Электрический трёхопорный погрузчик Li-Ion</div>
+          <div class="prod-specs"><span>Г/п <b>2,0 т</b></span><span>Высота <b>4,8 м</b></span></div>
+          <div class="prod-foot">
+            <div class="price">по запросу<small>новый, с гарантией</small></div>
+            <a class="prod-link" href="#">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="prod-badges"><span class="badge badge-sale">Распродажа</span></div>
+        <div class="prod-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/839/200_200_0/9e7y0zo8xycr3i4kayltxwxkhvntlob3.jpeg" alt="Komatsu FD30T-17"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Б/у техника</span>
+          <div class="prod-name">Вилочный погрузчик Komatsu FD30T-17</div>
+          <div class="prod-specs"><span>Г/п <b>3,0 т</b></span><span>Высота <b>4,5 м</b></span></div>
+          <div class="prod-foot">
+            <div class="price">1 700 000 ₽<small>б/у, проверен</small></div>
+            <a class="prod-link" href="#">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="prod-badges"><span class="badge badge-hit">Хит продаж</span></div>
+        <div class="prod-img"><img src="https://spservice74.ru/upload/resize_cache/iblock/ce4/200_200_0/n24j2jfofi474ezb88uudv7z30fue7he.jpg" alt="Noblelift DF25"></div>
+        <div class="prod-body">
+          <span class="prod-cat">Складская техника</span>
+          <div class="prod-name">Гидравлическая тележка Noblelift DF25</div>
+          <div class="prod-specs"><span>Г/п <b>2,5 т</b></span><span>Вилы <b>1150 мм</b></span></div>
+          <div class="prod-foot">
+            <div class="price">21 500 ₽<small>в наличии</small></div>
+            <a class="prod-link" href="#">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- service -->
+<section class="service">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">Сервисная служба</span>
+        <h2 style="color:#fff">Одно окно для техники: от диагностики до капремонта</h2>
+      </div>
+    </div>
+    <div class="service-grid">
+      <div class="service-list">
+        <div class="srv"><span class="srv-num">/ 01</span><h3>Диагностика</h3><p>Полная проверка узлов с отчётом о состоянии</p></div>
+        <div class="srv"><span class="srv-num">/ 02</span><h3>Ремонт</h3><p>Неисправности любой сложности, оригинальные запчасти</p></div>
+        <div class="srv"><span class="srv-num">/ 03</span><h3>Техобслуживание</h3><p>Плановые ТО и сервисные контракты</p></div>
+        <div class="srv"><span class="srv-num">/ 04</span><h3>Выездной сервис</h3><p>Бригада на вашей площадке — без простоя</p></div>
+        <div class="srv"><span class="srv-num">/ 05</span><h3>Капитальный ремонт</h3><p>Двигатели, мачты, гидравлика — с гарантией</p></div>
+        <div class="srv"><span class="srv-num">/ 06</span><h3>Запасные части</h3><p>Собственный склад комплектующих</p></div>
+      </div>
+      <div class="form-card">
+        <h3>Заявка на обслуживание</h3>
+        <p>Инженер перезвонит в течение 15 минут и согласует выезд</p>
+        <div class="field"><input type="text" placeholder="Ваше имя"></div>
+        <div class="field"><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+        <div class="field"><select><option>Тип услуги</option><option>Диагностика</option><option>Ремонт</option><option>ТО</option><option>Выездной сервис</option><option>Капитальный ремонт</option></select></div>
+        <a class="btn btn-navy" href="#" style="width:100%;justify-content:center">Отправить заявку</a>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой конфиденциальности</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- conditions -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label label-dark">Условия приобретения</span>
+        <h2>Четыре способа получить технику</h2>
+      </div>
+    </div>
+    <div class="cond-grid">
+      <div class="cond">
+        <div class="cond-ic"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <div><h3>Лизинг</h3><p>Аванс от 10%, срок до 5 лет. Решение лизинговой компании — за 1 рабочий день</p></div>
+      </div>
+      <div class="cond">
+        <div class="cond-ic"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <div><h3>Trade-in</h3><p>Оценим и зачтём вашу старую технику при покупке новой</p></div>
+      </div>
+      <div class="cond">
+        <div class="cond-ic"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="8" rx="1"/><path d="M16 11h3l2 2v3h-5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></div>
+        <div><h3>Доставка и оплата</h3><p>Доставка по всей России, ввод в эксплуатацию на вашей площадке</p></div>
+      </div>
+      <div class="cond">
+        <div class="cond-ic"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><h3>Гарантия</h3><p>Официальная гарантия завода до 3 лет и гарантийное обслуживание</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- about -->
+<section class="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="label">О компании</span>
+      <h2>Партнёр, который отвечает за технику с 2008 года</h2>
+      <p>ООО «СпецСервис» — более 16 лет в сфере продажи, аренды и обслуживания складской техники. Мы понимаем потребности клиентов и предлагаем решения, проверенные временем.</p>
+      <p>Долгосрочные отношения с партнёрами и клиентами — показатель нашей стабильности и профессионализма.</p>
+      <a class="btn btn-ghost" href="#" style="margin-top:16px">Подробнее о компании</a>
+    </div>
+    <div class="about-nums">
+      <div class="anum"><b>16</b><span>лет на рынке складской техники</span></div>
+      <div class="anum"><b>9</b><span>выездных сервисных бригад</span></div>
+      <div class="anum"><b>500+</b><span>единиц техники передано клиентам</span></div>
+      <div class="anum"><b>24 ч</b><span>срок реакции сервиса на заявку</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- clients -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label label-dark">Якорные клиенты</span>
+        <h2>С нами работают</h2>
+      </div>
+    </div>
+    <div class="clients">
+      <div class="client"><img src="https://spservice74.ru/upload/resize_cache/iblock/a12/270_220_0/9k9b3ff2w8nram2gu60yqzcxckak4zff.jpg" alt="ЛУКОЙЛ"></div>
+      <div class="client"><img src="https://spservice74.ru/upload/resize_cache/iblock/6ad/270_220_0/53l16awfl8u0a42p4pkl2cxf087xi0na.jpg" alt="ММК-МЕТИЗ"></div>
+      <div class="client"><img src="https://spservice74.ru/upload/resize_cache/iblock/90a/270_220_0/lh4w1iejkj5dp7udp77i3db5ijtfu7eo.png" alt="МАКФА"></div>
+      <div class="client"><img src="https://spservice74.ru/upload/resize_cache/iblock/03f/270_220_0/5gwgimkiaaxu1v2t0p5ew37vexkt7sy9.png" alt="Люкс Вода"></div>
+      <div class="client"><img src="https://spservice74.ru/upload/resize_cache/iblock/1f8/270_220_0/u3iacvggnt7ouiku51v9o1ced9erph0z.jpg" alt="Ниагара"></div>
+      <div class="client"><img src="https://spservice74.ru/upload/resize_cache/iblock/9f2/270_220_0/k1hygjg19xn3cweimx6c69ymb6613ofo.png" alt="Клиент"></div>
+    </div>
+  </div>
+</section>
+
+<!-- cta -->
+<div class="cta-band">
+  <div class="wrap cta-in">
+    <div>
+      <h2>Подберём технику под вашу задачу</h2>
+      <p>Оставьте заявку — менеджер свяжется в течение 15 минут, уточнит задачу и предложит варианты с расчётом.</p>
+    </div>
+    <a class="btn btn-ice" href="#" style="flex:none">Получить консультацию</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="logo" href="#" style="margin-bottom:20px">
+          <span class="logo-mark"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17h11V7H8l-2 5H3v5z"/><path d="M14 9h4l3 4v4h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+          <span><span class="logo-name">СПЕЦСЕРВИС</span><br><span class="logo-sub">складская техника</span></span>
+        </a>
+        <p>Продажа, аренда и сервисное обслуживание складской техники в Челябинске и по всей России.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Каталог</h4>
+        <a href="#">Погрузчики HANGCHA</a>
+        <a href="#">Погрузчики HELI</a>
+        <a href="#">Складская техника</a>
+        <a href="#">Аренда</a>
+        <a href="#">Запасные части</a>
+      </div>
+      <div class="foot-col">
+        <h4>Компания</h4>
+        <a href="#">О компании</a>
+        <a href="#">Проекты</a>
+        <a href="#">Новости и статьи</a>
+        <a href="#">Вопрос-ответ</a>
+        <a href="#">Контакты</a>
+      </div>
+      <div class="foot-col foot-contacts">
+        <h4>Контакты</h4>
+        <a class="phone" href="tel:89507302570">8 950 730-25-70</a>
+        <span>Челябинск, ул. Енисейская, д. 31</span>
+        <span>spservice-174@mail.ru</span>
+        <span>Пн–Пт · 9:00–18:00</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>ООО «СпецСервис» © 2008–2026 · Все права защищены</span>
+      <span>Политика конфиденциальности</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
