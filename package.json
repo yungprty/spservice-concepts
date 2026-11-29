@@ -1,0 +1,9 @@
+{
+  "name": "spservice-design-concepts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "4 дизайн-концепции сайта СпецСервис (spservice74.ru)",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
