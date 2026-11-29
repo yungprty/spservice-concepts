@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СпецСервис — 4 дизайн-концепции сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Manrope',sans-serif;background:#0F1623;color:#EDF2F9;min-height:100vh}
+  .wrap{max-width:1292px;margin:0 auto;padding:72px 56px}
+  @media(max-width:768px){.wrap{padding:48px 24px}}
+  .label{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6E87AB}
+  h1{font-size:44px;font-weight:800;letter-spacing:-.02em;margin:16px 0 12px}
+  .sub{color:#8FA1BD;font-size:17px;max-width:640px;margin-bottom:56px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{background:#1A2334;border:1px solid #2A3852;border-radius:20px;padding:36px;transition:.2s;display:block;text-decoration:none;color:inherit}
+  .card:hover{border-color:#4A628C;transform:translateY(-3px)}
+  .num{font-size:13px;font-weight:700;letter-spacing:.14em;color:#5E749A;text-transform:uppercase}
+  .card h2{font-size:28px;font-weight:800;margin:12px 0 10px}
+  .card p{color:#8FA1BD;font-size:15px;line-height:1.55;margin-bottom:22px}
+  .palette{display:flex;gap:8px;margin-bottom:26px}
+  .sw{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
+  .links{display:flex;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px}
+  .btn-main{background:#3D7BE0;color:#fff}
+  .btn-sec{background:transparent;color:#B9C7DE;border:1px solid #3A4C6E}
+  .note{margin-top:56px;padding:24px 28px;background:#1A2334;border:1px solid #2A3852;border-radius:16px;font-size:14px;color:#8FA1BD;line-height:1.7}
+  .note b{color:#EDF2F9}
+  .note code{background:#0F1623;padding:2px 8px;border-radius:6px;font-size:13px;color:#7FB5F0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="label">СпецСервис · spservice74.ru</span>
+  <h1>Дизайн-концепции нового сайта</h1>
+  <p class="sub">Четыре визуальных направления по ТЗ: главная страница и страница каталога в каждой концепции. Откройте концепцию, чтобы посмотреть обе страницы.</p>
+
+  <div class="grid">
+    <a class="card" href="01-kontur/index.html">
+      <span class="num">Концепция 01</span>
+      <h2>Контур</h2>
+      <p>Светлый бело-синий минимализм: тонкие обводки вместо теней, линейные иконки, много воздуха. Точность и прозрачность.</p>
+      <div class="palette">
+        <span class="sw" style="background:#FFFFFF"></span>
+        <span class="sw" style="background:#F5F8FC"></span>
+        <span class="sw" style="background:#D9E4F2"></span>
+        <span class="sw" style="background:#1E56A8"></span>
+        <span class="sw" style="background:#14263C"></span>
+      </div>
+      <div class="links">
+        <span class="btn btn-main">Главная</span>
+        <span class="btn btn-sec" onclick="event.preventDefault();location.href='01-kontur/catalog.html'">Каталог</span>
+      </div>
+    </a>
+
+    <a class="card" href="02-sever/index.html">
+      <span class="num">Концепция 02</span>
+      <h2>Север</h2>
+      <p>Глубокий корпоративный синий: тёмный hero и футер, крупная типографика Unbounded, сдержанный премиум.</p>
+      <div class="palette">
+        <span class="sw" style="background:#071528"></span>
+        <span class="sw" style="background:#0B1F3A"></span>
+        <span class="sw" style="background:#8FC1F0"></span>
+        <span class="sw" style="background:#F2F6FB"></span>
+        <span class="sw" style="background:#FFFFFF"></span>
+      </div>
+      <div class="links">
+        <span class="btn btn-main">Главная</span>
+        <span class="btn btn-sec" onclick="event.preventDefault();location.href='02-sever/catalog.html'">Каталог</span>
+      </div>
+    </a>
+
+    <a class="card" href="03-magistral/index.html">
+      <span class="num">Концепция 03</span>
+      <h2>Магистраль</h2>
+      <p>Классический B2B-каталог: строгая модульная сетка, синий бренд-цвет, янтарный — только в CTA, ценах и бейджах.</p>
+      <div class="palette">
+        <span class="sw" style="background:#FFFFFF"></span>
+        <span class="sw" style="background:#F4F6FA"></span>
+        <span class="sw" style="background:#17479E"></span>
+        <span class="sw" style="background:#F5A300"></span>
+        <span class="sw" style="background:#1A2330"></span>
+      </div>
+      <div class="links">
+        <span class="btn btn-main">Главная</span>
+        <span class="btn btn-sec" onclick="event.preventDefault();location.href='03-magistral/catalog.html'">Каталог</span>
+      </div>
+    </a>
+
+    <a class="card" href="04-impuls/index.html">
+      <span class="num">Концепция 04</span>
+      <h2>Импульс</h2>
+      <p>Динамичный маркетинговый стиль: диагонали, скошенные кнопки, крупные заголовки Oswald, оранжевый акцент.</p>
+      <div class="palette">
+        <span class="sw" style="background:#FFFFFF"></span>
+        <span class="sw" style="background:#1648B0"></span>
+        <span class="sw" style="background:#0D2E75"></span>
+        <span class="sw" style="background:#FF6B1A"></span>
+        <span class="sw" style="background:#101826"></span>
+      </div>
+      <div class="links">
+        <span class="btn btn-main">Главная</span>
+        <span class="btn btn-sec" onclick="event.preventDefault();location.href='04-impuls/catalog.html'">Каталог</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>Импорт в Figma.</b> Установите плагин <code>html.to.design</code> в Figma, откройте нужную страницу в браузере и запустите плагин — страница превратится в редактируемые фреймы со слоями. Подробности — в файле <code>README-figma.md</code>.
+  </div>
+</div>
+</body>
+</html>
