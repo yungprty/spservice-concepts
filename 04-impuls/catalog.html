@@ -139,6 +139,30 @@
     .seo-grid{grid-template-columns:1fr}
     nav{display:none}
   }
+
+  /* Mobile and tablet adaptation */
+  @media (max-width:1024px){
+    .topbar .wrap{height:auto;min-height:44px;flex-wrap:wrap;gap:8px 20px;padding-top:10px;padding-bottom:10px}
+    .topbar .grow{display:none}.header-in{gap:20px}
+  }
+  @media (max-width:768px){
+    .topbar{display:none}.header-in{height:72px;gap:16px;justify-content:space-between}
+    .logo{gap:10px;min-width:0}.logo-mark{width:38px;height:38px;flex:none}.logo-name{font-size:17px}.logo-sub{display:none}
+    .phone-block{flex:none}.phone-block .phone{font-size:14px;white-space:nowrap}.phone-block .cb{display:none}
+    .catalog{padding:36px 0 56px}.catalog-in{grid-template-columns:1fr;gap:32px}.filters{position:static}.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .page-head{padding:32px 0}.page-head h1{font-size:30px}.crumbs{flex-wrap:wrap;line-height:1.6}
+    .seo{padding:48px 0}.seo-grid{grid-template-columns:1fr;gap:32px}.seo-cta{padding:28px 24px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px 24px}.foot-col:first-child,.foot-contacts{grid-column:1/-1}.foot-bottom{flex-direction:column;gap:12px}
+    .btn,.prod-btn,.badge,.seo-cta{transform:none}.btn>*,.badge>span,.seo-cta>*{transform:none}
+    .btn{min-height:48px;justify-content:center;padding:13px 20px}.prod-btn,.page-n{min-width:44px;min-height:44px}.prod-link,.link-more{min-height:44px;display:inline-flex;align-items:center}
+    .toolbar select,.range-row input{font-size:16px;min-height:48px}.badge,.prod-cat,.prod-link,.form-note,.price small,.foot-col h4,.kicker,.spec{font-size:12px}
+    .foot-col a{min-height:44px;display:flex;align-items:center;margin-bottom:0}
+    .check{min-height:44px;margin-bottom:0;gap:12px}.check input{width:20px;height:20px;min-width:20px;min-height:20px;margin:0;flex:none}
+    .filters-head button{min-height:44px;padding:10px 0 10px 12px}.prod-btn svg{transform:none}
+  }
+  @media (max-width:520px){.prod-grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar select{width:100%}.toolbar .grow{display:none}}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -180,7 +204,7 @@
     <div class="crumbs">
       <a href="#">Главная</a><span>/</span><a href="#">Каталог</a><span>/</span><a href="#">Погрузчики HANGCHA</a><span>/</span><span>Дизельные</span>
     </div>
-    <h1>Дизельные вилочные погрузчики HANGCHA</h1>
+    <h1>Дизельные погрузчики HANGCHA</h1>
     <div class="count">Найдено <b>24 модели</b> · грузоподъёмность от 1,5 до 10 тонн</div>
   </div>
 </div>
